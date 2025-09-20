@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النصائح الطبية - RX Advisor </title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">
+                <i class="fas fa-pills"></i>
+                <span>RX Advisor </span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                <li><a href="drug-checker.html" class="nav-link">فحص الأدوية</a></li>
+                <li><a href="interaction-checker.html" class="nav-link">فحص التداخلات</a></li>
+                <li><a href="pill-identifier.html" class="nav-link">تحديد الدواء</a></li>
+                <li><a href="drug-database.html" class="nav-link">قاعدة البيانات</a></li>
+                <li><a href="medical-tips.html" class="nav-link active">نصائح طبية</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1 class="page-title">
+                    <i class="fas fa-heart"></i>
+                    النصائح الطبية
+                </h1>
+                <p class="page-description">
+                    نصائح طبية مفيدة وإرشادات مهمة للاستخدام الآمن للأدوية والحفاظ على صحتك
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Categories -->
+    <section class="tips-categories">
+        <div class="container">
+            <div class="categories-tabs">
+                <button class="category-tab active" onclick="showTipsCategory('medication')">
+                    <i class="fas fa-pills"></i>
+                    استخدام الأدوية
+                </button>
+                <button class="category-tab" onclick="showTipsCategory('storage')">
+                    <i class="fas fa-archive"></i>
+                    حفظ الأدوية
+                </button>
+                <button class="category-tab" onclick="showTipsCategory('safety')">
+                    <i class="fas fa-shield-alt"></i>
+                    السلامة الدوائية
+                </button>
+                <button class="category-tab" onclick="showTipsCategory('general')">
+                    <i class="fas fa-heart-pulse"></i>
+                    نصائح عامة
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Medication Tips -->
+    <section id="medication-tips" class="tips-section active">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">نصائح استخدام الأدوية</h2>
+                <p class="section-subtitle">إرشادات مهمة للاستخدام الصحيح والآمن للأدوية</p>
+            </div>
+
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">شرب الماء</h3>
+                        <p class="tip-description">
+                            اشرب كوباً كاملاً من الماء مع معظم الأدوية لضمان وصولها للمعدة بشكل صحيح 
+                            وتجنب تهيج المريء والحلق.
+                        </p>
+                        <div class="tip-importance high">مهم جداً</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">لا تتوقف مبكراً</h3>
+                        <p class="tip-description">
+                            أكمل الكورس العلاجي كاملاً حتى لو شعرت بالتحسن، خاصة المضادات الحيوية. 
+                            التوقف المبكر قد يؤدي لمقاومة البكتيريا.
+                        </p>
+                        <div class="tip-importance high">مهم جداً</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">تقسيم الأقراص</h3>
+                        <p class="tip-description">
+                            لا تقسم الأقراص إلا إذا كان بها خط تقسيم واضح أو أخبرك الطبيب بذلك. 
+                            بعض الأدوية تفقد فعاليتها عند التقسيم.
+                        </p>
+                        <div class="tip-importance medium">مهم</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-wine-bottle"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">تجنب الكحول</h3>
+                        <p class="tip-description">
+                            تجنب شرب الكحول مع معظم الأدوية حيث يمكن أن يقلل فعاليتها أو يزيد من 
+                            الآثار الجانبية الخطيرة.
+                        </p>
+                        <div class="tip-importance high">مهم جداً</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Storage Tips -->
+    <section id="storage-tips" class="tips-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">نصائح حفظ الأدوية</h2>
+                <p class="section-subtitle">طرق صحيحة لحفظ الأدوية للحفاظ على فعاليتها وسلامتها</p>
+            </div>
+
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">درجة الحرارة المناسبة</h3>
+                        <p class="tip-description">
+                            احفظ الأدوية في مكان بارد وجاف، بعيداً عن أشعة الشمس المباشرة. 
+                            درجة حرارة الغرفة العادية (15-25 درجة مئوية) مناسبة لمعظم الأدوية.
+                        </p>
+                        <div class="tip-importance high">مهم جداً</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">الأدوية في الثلاجة</h3>
+                        <p class="tip-description">
+                            بعض الأدوية مثل الأنسولين والبعض اللقاحات تحتاج للحفظ في الثلاجة. 
+                            لا تجمدها ولا تتركها في درجة حرارة الغرفة لفترة طويلة.
+                        </p>
+                        <div class="tip-importance medium">مهم</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">بعيداً عن الأطفال</h3>
+                        <p class="tip-description">
+                            احفظ جميع الأدوية في مكان آمن بعيد عن متناول الأطفال والحيوانات الأليفة. 
+                            استخدم خزانة مقفلة إذا لزم الأمر.
+                        </p>
+                        <div class="tip-importance high">مهم جداً</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">العبوة الأصلية</h3>
+                        <p class="tip-description">
+                            احتفظ بالأدوية في عبواتها الأصلية مع الملصقات للرجوع إليها عند الحاجة 
+                            ولتجنب الخلط بين الأدوية المختلفة.
+                        </p>
+                        <div class="tip-importance medium">مهم</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-droplet"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">تجنب الرطوبة</h3>
+                        <p class="tip-description">
+                            لا تحفظ الأدوية في الحمام أو المطبخ حيث الرطوبة العالية. 
+                            الرطوبة قد تؤثر على فعالية الدواء وقد تسبب نمو البكتيريا.
+                        </p>
+                        <div class="tip-importance high">مهم جداً</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-calendar-times"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">تاريخ الانتهاء</h3>
+                        <p class="tip-description">
+                            تحقق من تاريخ انتهاء الصلاحية بانتظام وتخلص من الأدوية المنتهية الصلاحية. 
+                            لا تستخدمها مهما كانت الأسباب.
+                        </p>
+                        <div class="tip-importance high">مهم جداً</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety Tips -->
+    <section id="safety-tips" class="tips-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">نصائح السلامة الدوائية</h2>
+                <p class="section-subtitle">إرشادات مهمة لتجنب المخاطر والآثار الجانبية</p>
+            </div>
+
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">استشارة الطبيب</h3>
+                        <p class="tip-description">
+                            لا تتناول أي دواء دون وصفة طبية أو نصيحة من صيدلي مؤهل. 
+                            حتى الأدوية "البسيطة" قد تكون لها تفاعلات خطيرة.
+                        </p>
+                        <div class="tip-importance high">مهم جداً</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">الآثار الجانبية</h3>
+                        <p class="tip-description">
+                            راقب أي أعراض جانبية غير عادية وتواصل مع طبيبك فوراً إذا ظهرت 
+                            أعراض خطيرة مثل صعوبة التنفس أو الطفح الجلدي الشديد.
+                        </p>
+                        <div class="tip-importance high">مهم جداً</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-list-check"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">قائمة الأدوية</h3>
+                        <p class="tip-description">
+                            احتفظ بقائمة محدثة بجميع الأدوية والمكملات التي تتناولها 
+                            واحملها معك في المواعيد الطبية.
+                        </p>
+                        <div class="tip-importance medium">مهم</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-allergies"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">الحساسية الدوائية</h3>
+                        <p class="tip-description">
+                            أخبر طبيبك وصيدليك عن أي حساسية دوائية لديك. 
+                            احمل بطاقة تحديد هوية طبية إذا كان لديك حساسية شديدة.
+                        </p>
+                        <div class="tip-importance high">مهم جداً</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">الحمل والرضاعة</h3>
+                        <p class="tip-description">
+                            إذا كنت حاملاً أو مرضعة، استشيري طبيبك قبل تناول أي دواء. 
+                            العديد من الأدوية قد تؤثر على الجنين أو الرضيع.
+                        </p>
+                        <div class="tip-importance high">مهم جداً</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">القيادة والآلات</h3>
+                        <p class="tip-description">
+                            بعض الأدوية تسبب النعاس أو الدوخة. تجنب القيادة أو تشغيل الآلات 
+                            إذا كان الدواء يؤثر على تركيزك.
+                        </p>
+                        <div class="tip-importance medium">مهم</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- General Tips -->
+    <section id="general-tips" class="tips-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">نصائح صحية عامة</h2>
+                <p class="section-subtitle">إرشادات عامة للحفاظ على صحتك ورفاهيتك</p>
+            </div>
+
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">صيدلية واحدة</h3>
+                        <p class="tip-description">
+                            استخدم صيدلية واحدة لجميع احتياجاتك الدوائية. هذا يساعد الصيدلي 
+                            في تتبع أدويتك والتحقق من التداخلات المحتملة.
+                        </p>
+                        <div class="tip-importance medium">مهم</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-book-medical"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">اقرأ النشرة</h3>
+                        <p class="tip-description">
+                            اقرأ نشرة الدواء المرفقة دائماً للتعرف على طريقة الاستخدام 
+                            والآثار الجانبية والتحذيرات المهمة.
+                        </p>
+                        <div class="tip-importance medium">مهم</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">لا تشارك الأدوية</h3>
+                        <p class="tip-description">
+                            لا تعطي أدويتك لأشخاص آخرين ولا تأخذ أدوية من الآخرين. 
+                            كل شخص له حالته الصحية الخاصة ومتطلباته الدوائية المختلفة.
+                        </p>
+                        <div class="tip-importance high">مهم جداً</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">التخلص الآمن</h3>
+                        <p class="tip-description">
+                            تخلص من الأدوية المنتهية الصلاحية أو غير المستخدمة بطريقة آمنة. 
+                            أعدها إلى الصيدلية أو اتبع إرشادات التخلص المحلية.
+                        </p>
+                        <div class="tip-importance medium">مهم</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-shield-heart"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">الوقاية خير من العلاج</h3>
+                        <p class="tip-description">
+                            اتبع نمط حياة صحي، مارس الرياضة، واتبع نظاماً غذائياً متوازناً. 
+                            الوقاية دائماً أفضل من العلاج.
+                        </p>
+                        <div class="tip-importance low">نصيحة</div>
+                    </div>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">المراجعة الدورية</h3>
+                        <p class="tip-description">
+                            راجع طبيبك بانتظام لمراجعة أدويتك والتأكد من أنها ما زالت مناسبة 
+                            لحالتك الصحية الحالية.
+                        </p>
+                        <div class="tip-importance medium">مهم</div>
+                    </div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">مع الطعام أم بدونه؟</h3>
+                        <p class="tip-description">
+                            بعض الأدوية تؤخذ مع الطعام لتجنب تهيج المعدة، وأخرى على معدة فارغة لامتصاص أفضل. 
+                            اتبع تعليمات الطبيب أو الصيدلي.
+                        </p>
+                        <div class="tip-importance medium">مهم</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Section -->
+    <section class="emergency-section">
+        <div class="container">
+            <div class="emergency-card">
+                <div class="emergency-icon">
+                    <i class="fas fa-ambulance"></i>
+                </div>
+                <div class="emergency-content">
+                    <h2 class="emergency-title">في حالة الطوارئ</h2>
+                    <p class="emergency-description">
+                        إذا كنت تشك في تسمم دوائي أو رد فعل تحسسي شديد، اتصل فوراً بالطوارئ (123) 
+                        أو توجه إلى أقرب مستشفى. لا تنتظر أو تحاول العلاج بنفسك.
+                    </p>
+                    <div class="emergency-numbers">
+                        <div class="emergency-number">
+                            <i class="fas fa-phone"></i>
+                            <span>الطوارئ: 123</span>
+                        </div>
+                        <div class="emergency-number">
+                            <i class="fas fa-hospital"></i>
+                            <span>الإسعاف: 123</span>
+                        </div>
+                        <div class="emergency-number">
+                            <i class="fas fa-poison"></i>
+                            <span>مكافحة السموم: 6842222</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-pills"></i>
+                        <span>RX Advisor AI</span>
+                    </div>
+                    <p class="footer-description">
+                        مستشار الأدوية الذكي بتقنية الذكاء الاصطناعي. نساعدك في الحصول على معلومات دقيقة وآمنة عن الأدوية.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">الخدمات</h3>
+                    <ul class="footer-links">
+                        <li><a href="drug-checker.html">فحص الأدوية</a></li>
+                        <li><a href="interaction-checker.html">فحص التداخلات</a></li>
+                        <li><a href="pill-identifier.html">تحديد الدواء</a></li>
+                        <li><a href="drug-database.html">قاعدة البيانات</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">معلومات</h3>
+                    <ul class="footer-links">
+                        <li><a href="medical-tips.html">نصائح طبية</a></li>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">شروط الاستخدام</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">تواصل معنا</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> info@rx-advisor.ai</p>
+                        <p><i class="fas fa-phone"></i> +20 123 456 7890</p>
+                        <p><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 RX Advisor AI. جميع الحقوق محفوظة.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+                  
+                   
+                
+
+                
+
+                

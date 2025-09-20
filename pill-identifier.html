@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحديد الدواء - RX Advisor </title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">
+                <i class="fas fa-pills"></i>
+                <span>RX Advisor </span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                <li><a href="drug-checker.html" class="nav-link">فحص الأدوية</a></li>
+                <li><a href="interaction-checker.html" class="nav-link">فحص التداخلات</a></li>
+                <li><a href="pill-identifier.html" class="nav-link active">تحديد الدواء</a></li>
+                <li><a href="drug-database.html" class="nav-link">قاعدة البيانات</a></li>
+                <li><a href="medical-tips.html" class="nav-link">نصائح طبية</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1 class="page-title">
+                    <i class="fas fa-eye"></i>
+                    تحديد الدواء
+                </h1>
+                <p class="page-description">
+                    حدد الدواء المجهول من خلال الشكل واللون والحجم باستخدام تقنية التعرف البصري المتطورة
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pill Identifier Section -->
+    <section class="pill-identifier">
+        <div class="container">
+            <div class="identifier-container">
+                <div class="identification-methods">
+                    <h2 class="section-title">طرق تحديد الدواء</h2>
+                    
+                    <div class="methods-tabs">
+                        <button class="tab-btn active" onclick="switchMethod('visual')">
+                            <i class="fas fa-eye"></i>
+                            التحديد البصري
+                        </button>
+                        <button class="tab-btn" onclick="switchMethod('properties')">
+                            <i class="fas fa-list"></i>
+                            الخصائص الفيزيائية
+                        </button>
+                        <button class="tab-btn" onclick="switchMethod('imprint')">
+                            <i class="fas fa-font"></i>
+                            الكتابة المحفورة
+                        </button>
+                    </div>
+
+                    <!-- Visual Identification -->
+                    <div id="visual-method" class="method-content active">
+                        <div class="image-upload-section">
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-content">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <h3>ارفع صورة الدواء</h3>
+                                    <p>اسحب الصورة هنا أو انقر للاختيار</p>
+                                    <input type="file" id="pillImage" accept="image/*" class="file-input">
+                                    <button class="upload-btn" onclick="document.getElementById('pillImage').click()">
+                                        اختر صورة
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="camera-section">
+                                <button class="camera-btn" id="cameraBtn">
+                                    <i class="fas fa-camera"></i>
+                                    استخدم الكاميرا
+                                </button>
+                            </div>
+
+                            <div class="image-preview" id="imagePreview" style="display: none;">
+                                <img id="previewImg" alt="صورة الدواء">
+                                <div class="preview-actions">
+                                    <button class="analyze-btn" id="analyzeBtn">
+                                        <i class="fas fa-search"></i>
+                                        تحليل الصورة
+                                    </button>
+                                    <button class="remove-btn" id="removeBtn">
+                                        <i class="fas fa-trash"></i>
+                                        إزالة
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Properties Method -->
+                    <div id="properties-method" class="method-content">
+                        <div class="properties-form">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-palette"></i>
+                                    اللون
+                                </label>
+                                <div class="color-options">
+                                    <button class="color-btn" data-color="white" style="background: white; border: 2px solid #ccc;">أبيض</button>
+                                    <button class="color-btn" data-color="yellow" style="background: yellow;">أصفر</button>
+                                    <button class="color-btn" data-color="blue" style="background: blue;">أزرق</button>
+                                    <button class="color-btn" data-color="red" style="background: red;">أحمر</button>
+                                    <button class="color-btn" data-color="green" style="background: green;">أخضر</button>
+                                    <button class="color-btn" data-color="orange" style="background: orange;">برتقالي</button>
+                                    <button class="color-btn" data-color="pink" style="background: pink;">وردي</button>
+                                    <button class="color-btn" data-color="purple" style="background: purple;">بنفسجي</button>
+                                    <button class="color-btn" data-color="brown" style="background: brown;">بني</button>
+                                    <button class="color-btn" data-color="gray" style="background: gray;">رمادي</button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-shapes"></i>
+                                    الشكل
+                                </label>
+                                <div class="shape-options">
+                                    <button class="shape-btn" data-shape="round">
+                                        <div class="shape-icon round-shape"></div>
+                                        دائري
+                                    </button>
+                                    <button class="shape-btn" data-shape="oval">
+                                        <div class="shape-icon oval-shape"></div>
+                                        بيضاوي
+                                    </button>
+                                    <button class="shape-btn" data-shape="square">
+                                        <div class="shape-icon square-shape"></div>
+                                        مربع
+                                    </button>
+                                    <button class="shape-btn" data-shape="rectangle">
+                                        <div class="shape-icon rectangle-shape"></div>
+                                        مستطيل
+                                    </button>
+                                    <button class="shape-btn" data-shape="triangle">
+                                        <div class="shape-icon triangle-shape"></div>
+                                        مثلث
+                                    </button>
+                                    <button class="shape-btn" data-shape="capsule">
+                                        <div class="shape-icon capsule-shape"></div>
+                                        كبسولة
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-ruler"></i>
+                                    الحجم (تقريبي)
+                                </label>
+                                <select class="form-select" id="pillSize">
+                                    <option value="">اختر الحجم</option>
+                                    <option value="small">صغير (أقل من 6 مم)</option>
+                                    <option value="medium">متوسط (6-12 مم)</option>
+                                    <option value="large">كبير (أكبر من 12 مم)</option>
+                                </select>
+                            </div>
+
+                            <button class="search-properties-btn" id="searchPropertiesBtn">
+                                <i class="fas fa-search"></i>
+                                البحث بالخصائص
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Imprint Method -->
+                    <div id="imprint-method" class="method-content">
+                        <div class="imprint-form">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-font"></i>
+                                    النص أو الأرقام المحفورة
+                                </label>
+                                <input type="text" class="form-input" id="imprintText" 
+                                       placeholder="مثل: 500, ADVIL, P1, إلخ...">
+                                <small class="form-help">
+                                    ادخل أي نص أو أرقام تراها محفورة على الدواء
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-divide"></i>
+                                    خط التقسيم
+                                </label>
+                                <div class="score-options">
+                                    <button class="score-btn" data-score="none">
+                                        <div class="score-icon no-score"></div>
+                                        بدون خط
+                                    </button>
+                                    <button class="score-btn" data-score="single">
+                                        <div class="score-icon single-score"></div>
+                                        خط واحد
+                                    </button>
+                                    <button class="score-btn" data-score="cross">
+                                        <div class="score-icon cross-score"></div>
+                                        خطين متقاطعين
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button class="search-imprint-btn" id="searchImprintBtn">
+                                <i class="fas fa-search"></i>
+                                البحث بالكتابة
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Identification Results -->
+    <section class="identification-results" id="identificationResults" style="display: none;">
+        <div class="container">
+            <div class="results-header">
+                <h2 class="results-title">نتائج التحديد</h2>
+                <div class="results-count" id="resultsCount"></div>
+            </div>
+            <div class="results-grid" id="resultsGrid">
+                <!-- Results will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Loading State -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>جاري تحليل الدواء...</p>
+        </div>
+    </div>
+
+    <!-- Tips Section -->
+    <section class="tips-section">
+        <div class="container">
+            <div class="tips-content">
+                <div class="tips-text">
+                    <h2 class="tips-title">نصائح للحصول على أفضل النتائج</h2>
+                    <ul class="tips-list">
+                        <li><i class="fas fa-check"></i> التقط صورة واضحة وحادة للدواء</li>
+                        <li><i class="fas fa-check"></i> تأكد من وجود إضاءة جيدة</li>
+                        <li><i class="fas fa-check"></i> ضع الدواء على خلفية مسطحة ومتباينة</li>
+                        <li><i class="fas fa-check"></i> اجعل الدواء في وسط الصورة</li>
+                        <li><i class="fas fa-check"></i> تحقق من وضوح أي نص أو أرقام محفورة</li>
+                    </ul>
+                </div>
+                <div class="tips-image">
+                    <div class="tips-illustration">
+                        <i class="fas fa-camera"></i>
+                        <div class="photo-tips">
+                            <div class="good-photo">
+                                <i class="fas fa-check"></i>
+                                <span>صورة جيدة</span>
+                            </div>
+                            <div class="bad-photo">
+                                <i class="fas fa-times"></i>
+                                <span>صورة سيئة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Warning Section -->
+    <section class="warning-section">
+        <div class="container">
+            <div class="warning-card">
+                <div class="warning-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="warning-content">
+                    <h3 class="warning-title">تحذير مهم</h3>
+                    <p class="warning-text">
+                        تحديد الدواء بصرياً يعطي نتائج تقريبية فقط. لا تتناول أي دواء مجهول دون استشارة طبية. 
+                        استشر الطبيب أو الصيدلي دائماً للتأكد من هوية الدواء.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-pills"></i>
+                        <span>RX Advisor AI</span>
+                    </div>
+                    <p class="footer-description">
+                        مستشار الأدوية الذكي بتقنية الذكاء الاصطناعي. نساعدك في الحصول على معلومات دقيقة وآمنة عن الأدوية.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">الخدمات</h3>
+                    <ul class="footer-links">
+                        <li><a href="drug-checker.html">فحص الأدوية</a></li>
+                        <li><a href="interaction-checker.html">فحص التداخلات</a></li>
+                        <li><a href="pill-identifier.html">تحديد الدواء</a></li>
+                        <li><a href="drug-database.html">قاعدة البيانات</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">معلومات</h3>
+                    <ul class="footer-links">
+                        <li><a href="medical-tips.html">نصائح طبية</a></li>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">شروط الاستخدام</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">تواصل معنا</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> info@rx-advisor.ai</p>
+                        <p><i class="fas fa-phone"></i> +20 123 456 7890</p>
+                        <p><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 RX Advisor AI. جميع الحقوق محفوظة.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

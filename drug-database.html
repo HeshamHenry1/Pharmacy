@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قاعدة بيانات الأدوية - RX Advisor </title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">
+                <i class="fas fa-pills"></i>
+                <span>RX Advisor </span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                <li><a href="drug-checker.html" class="nav-link">فحص الأدوية</a></li>
+                <li><a href="interaction-checker.html" class="nav-link">فحص التداخلات</a></li>
+                <li><a href="pill-identifier.html" class="nav-link">تحديد الدواء</a></li>
+                <li><a href="drug-database.html" class="nav-link active">قاعدة البيانات</a></li>
+                <li><a href="medical-tips.html" class="nav-link">نصائح طبية</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1 class="page-title">
+                    <i class="fas fa-database"></i>
+                    قاعدة بيانات الأدوية
+                </h1>
+                <p class="page-description">
+                    استكشف قاعدة بيانات شاملة تحتوي على آلاف الأدوية مع معلومات محدثة ودقيقة
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Database Controls -->
+    <section class="database-controls">
+        <div class="container">
+            <div class="controls-wrapper">
+                <div class="search-filter-section">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="databaseSearch" class="search-input" 
+                               placeholder="ابحث في قاعدة البيانات...">
+                    </div>
+                    
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label class="filter-label">التصنيف:</label>
+                            <select class="filter-select" id="categoryFilter">
+                                <option value="">جميع التصنيفات</option>
+                                <option value="painkiller">مسكنات</option>
+                                <option value="antibiotic">مضادات حيوية</option>
+                                 <option value="digestive">أدوية الجهاز الهضمي</option>
+                                <option value="antacid">مضادات حموضة</option>
+                                <option value="anti-inflammatory">مضادات التهاب</option>
+                                <option value="cardiac">أدوية قلب</option>
+                                <option value="diabetes">أدوية سكري</option>
+                                <option value="respiratory">أدوية تنفسية</option>
+                                
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">النوع:</label>
+                            <select class="filter-select" id="typeFilter">
+                                <option value="">جميع الأنواع</option>
+                                <option value="tablet">أقراص</option>
+                                <option value="capsule">كبسولات</option>
+                                <option value="syrup">شراب</option>
+                                <option value="injection">حقن</option>
+                                <option value="cream">كريم</option>
+                                <option value="drops">نقط</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">السعر:</label>
+                            <select class="filter-select" id="priceFilter">
+                                <option value="">جميع الأسعار</option>
+                                <option value="low">أقل من 20 جنيه</option>
+                                <option value="medium">20-50 جنيه</option>
+                                <option value="high">أكثر من 50 جنيه</option>
+                            </select>
+                        </div>
+
+                        <button class="reset-filters-btn" id="resetFilters">
+                            <i class="fas fa-undo"></i>
+                            إعادة تعيين
+                        </button>
+                    </div>
+                </div>
+
+                <div class="view-controls">
+                    <div class="view-toggle">
+                        <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="view-btn" id="listViewBtn" onclick="setView('list')">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="sort-controls">
+                        <label class="sort-label">ترتيب:</label>
+                        <select class="sort-select" id="sortBy">
+                            <option value="name">الاسم</option>
+                            <option value="price">السعر</option>
+                            <option value="category">التصنيف</option>
+                            <option value="popularity">الشعبية</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Database Stats -->
+    <section class="database-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="totalDrugs">10,247</div>
+                        <div class="stat-label">إجمالي الأدوية</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="totalCategories">45</div>
+                        <div class="stat-label">تصنيف دوائي</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="totalManufacturers">120</div>
+                        <div class="stat-label">شركة أدوية</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="lastUpdate">اليوم</div>
+                        <div class="stat-label">آخر تحديث</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Drugs Grid -->
+    <section class="drugs-database">
+        <div class="container">
+            <div class="results-header">
+                <h2 class="results-title">الأدوية المتاحة</h2>
+                <div class="results-count" id="resultsCount">عرض 1-20 من 10,247 دواء</div>
+            </div>
+
+            <div class="drugs-grid" id="drugsGrid">
+                <!-- Sample drugs data -->
+                <div class="drug-card" data-category="painkiller" data-type="tablet" data-price="15">
+                    <div class="drug-image">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="drug-info">
+                        <h3 class="drug-name">بانادول</h3>
+                        <p class="drug-generic">باراسيتامول 500 مجم</p>
+                        <div class="drug-category">مسكن وخافض حرارة</div>
+                        <div class="drug-manufacturer">GSK</div>
+                        <div class="drug-meta">
+                            <span class="drug-price">15 جنيه</span>
+                            <span class="drug-rating">⭐ 4.5</span>
+                        </div>
+                        <div class="drug-actions">
+                            <button class="view-details-btn" onclick="viewDrugDetails('بانادول')">
+                                <i class="fas fa-info-circle"></i>
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="drug-card" data-category="antibiotic" data-type="capsule" data-price="35">
+                    <div class="drug-image">
+                        <i class="fas fa-capsules"></i>
+                    </div>
+                    <div class="drug-info">
+                        <h3 class="drug-name">أموكسيسيلين</h3>
+                        <p class="drug-generic">أموكسيسيلين 500 مجم</p>
+                        <div class="drug-category">مضاد حيوي</div>
+                        <div class="drug-manufacturer">سبيماكو</div>
+                        <div class="drug-meta">
+                            <span class="drug-price">35 جنيه</span>
+                            <span class="drug-rating">⭐ 4.7</span>
+                        </div>
+                        <div class="drug-actions">
+                            <button class="view-details-btn" onclick="viewDrugDetails('أموكسيسيلين')">
+                                <i class="fas fa-info-circle"></i>
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="drug-card" data-category="antacid" data-type="tablet" data-price="45">
+                    <div class="drug-image">
+                        <i class="fas fa-tablets"></i>
+                    </div>
+                    <div class="drug-info">
+                        <h3 class="drug-name">أومفيل</h3>
+                        <p class="drug-generic">أوميبرازول 20 مجم</p>
+                        <div class="drug-category">مثبط مضخة البروتون</div>
+                        <div class="drug-manufacturer">فاركو</div>
+                        <div class="drug-meta">
+                            <span class="drug-price">45 جنيه</span>
+                            <span class="drug-rating">⭐ 4.6</span>
+                        </div>
+                        <div class="drug-actions">
+                            <button class="view-details-btn" onclick="viewDrugDetails('أومفيل')">
+                                <i class="fas fa-info-circle"></i>
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="drug-card" data-category="anti-inflammatory" data-type="tablet" data-price="28">
+                    <div class="drug-image">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="drug-info">
+                        <h3 class="drug-name">فولتارين</h3>
+                        <p class="drug-generic">ديكلوفيناك 50 مجم</p>
+                        <div class="drug-category">مضاد التهاب لا ستيرويدي</div>
+                        <div class="drug-manufacturer">نوفارتيس</div>
+                        <div class="drug-meta">
+                            <span class="drug-price">28 جنيه</span>
+                            <span class="drug-rating">⭐ 4.4</span>
+                        </div>
+                        <div class="drug-actions">
+                            <button class="view-details-btn" onclick="viewDrugDetails('فولتارين')">
+                                <i class="fas fa-info-circle"></i>
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="drug-card" data-category="painkiller" data-type="tablet" data-price="12">
+                    <div class="drug-image">
+                        <i class="fas fa-tablets"></i>
+                    </div>
+                    <div class="drug-info">
+                        <h3 class="drug-name">أسبرين</h3>
+                        <p class="drug-generic">حمض أسيتيل ساليسيليك 100 مجم</p>
+                        <div class="drug-category">مسكن ومضاد التهاب</div>
+                        <div class="drug-manufacturer">باير</div>
+                        <div class="drug-meta">
+                            <span class="drug-price">12 جنيه</span>
+                            <span class="drug-rating">⭐ 4.3</span>
+                        </div>
+                        <div class="drug-actions">
+                            <button class="view-details-btn" onclick="viewDrugDetails('أسبرين')">
+                                <i class="fas fa-info-circle"></i>
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="drug-card" data-category="antacid" data-type="tablet" data-price="22">
+                    <div class="drug-image">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <div class="drug-info">
+                        <h3 class="drug-name">زنتاك</h3>
+                        <p class="drug-generic">رانيتيدين 150 مجم</p>
+                        <div class="drug-category">مضاد للحموضة</div>
+                        <div class="drug-manufacturer">إيفا فارما</div>
+                        <div class="drug-meta">
+                            <span class="drug-price">22 جنيه</span>
+                            <span class="drug-rating">⭐ 4.2</span>
+                        </div>
+                        <div class="drug-actions">
+                            <button class="view-details-btn" onclick="viewDrugDetails('زنتاك')">
+                                <i class="fas fa-info-circle"></i>
+                                التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn" id="prevPage" disabled>
+                    <i class="fas fa-chevron-right"></i>
+                    السابق
+                </button>
+                <div class="page-numbers">
+                    <button class="page-number active">1</button>
+                    <button class="page-number">2</button>
+                    <button class="page-number">3</button>
+                    <span class="page-ellipsis">...</span>
+                    <button class="page-number">512</button>
+                </div>
+                <button class="page-btn" id="nextPage">
+                    التالي
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">تصفح حسب التصنيف</h2>
+                <p class="section-subtitle">استكشف الأدوية حسب التصنيفات الطبية</p>
+            </div>
+            
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterByCategory('painkiller')">
+                    <div class="category-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="category-name">مسكنات</h3>
+                    <p class="category-count">1,245 دواء</p>
+                </div>
+
+                <div class="category-card" onclick="filterByCategory('antibiotic')">
+                    <div class="category-icon">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h3 class="category-name">مضادات حيوية</h3>
+                    <p class="category-count">892 دواء</p>
+                </div>
+
+                <div class="category-card" onclick="filterByCategory('cardiac')">
+                    <div class="category-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="category-name">أدوية القلب</h3>
+                    <p class="category-count">567 دواء</p>
+                </div>
+
+                <div class="category-card" onclick="filterByCategory('diabetes')">
+                    <div class="category-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3 class="category-name">أدوية السكري</h3>
+                    <p class="category-count">423 دواء</p>
+                </div>
+
+               
+
+              
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-pills"></i>
+                        <span>RX Advisor AI</span>
+                    </div>
+                    <p class="footer-description">
+                        مستشار الأدوية الذكي بتقنية الذكاء الاصطناعي. نساعدك في الحصول على معلومات دقيقة وآمنة عن الأدوية.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">الخدمات</h3>
+                    <ul class="footer-links">
+                        <li><a href="drug-checker.html">فحص الأدوية</a></li>
+                        <li><a href="interaction-checker.html">فحص التداخلات</a></li>
+                        <li><a href="pill-identifier.html">تحديد الدواء</a></li>
+                        <li><a href="drug-database.html">قاعدة البيانات</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">معلومات</h3>
+                    <ul class="footer-links">
+                        <li><a href="medical-tips.html">نصائح طبية</a></li>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">شروط الاستخدام</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">تواصل معنا</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> info@rx-advisor.ai</p>
+                        <p><i class="fas fa-phone"></i> +20 123 456 7890</p>
+                        <p><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 RX Advisor AI. جميع الحقوق محفوظة.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

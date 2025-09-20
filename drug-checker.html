@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فحص الأدوية - البحث والأدوية الشائعة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #4a5568;
+            overflow-x: hidden;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .logo i {
+            margin-left: 0.5rem;
+            color: #667eea;
+            font-size: 1.8rem;
+        }
+
+        .logo span {
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #4a5568;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+            z-index: 1001;
+            padding: 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .hamburger span {
+            width: 26px;
+            height: 3px;
+            background: #4a5568;
+            border-radius: 3px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: center;
+        }
+
+        /* ===== PAGE HEADER ===== */
+        .page-header {
+            padding: 120px 0 60px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin-top: 80px;
+        }
+
+        .page-header-content h1 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .page-header-content p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== DRUG SEARCH SECTION ===== */
+        .drug-search {
+            padding: 40px 0;
+        }
+
+        .search-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .search-container h1 {
+            color: #2d3748;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+
+        .search-input-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+
+        .search-input-container input[type="search"] {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .search-input-container input[type="search"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-input-container button {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .search-input-container button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .pill-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .pill-button {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #764ba2, #667eea);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .pill-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(118, 75, 162, 0.3);
+        }
+
+        /* ===== RESULTS SECTION ===== */
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(248, 249, 250, 0.98);
+            border-radius: 15px;
+            display: none;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== POPULAR DRUGS SECTION ===== */
+        .popular-drugs {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .drugs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .drug-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .drug-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .drug-card:hover::before {
+            left: 100%;
+        }
+
+        .drug-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .drug-image {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .drug-name {
+            color: #2d3748;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .drug-generic {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .drug-category {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .drug-manufacturer {
+            color: #a0aec0;
+            font-size: 0.8rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .drug-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .drug-price {
+            color: #48bb78;
+            font-weight: bold;
+        }
+
+        .drug-rating {
+            color: #f6ad55;
+        }
+
+        .drug-actions {
+            text-align: center;
+        }
+
+        .view-details-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .view-details-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        /* ===== TIPS SECTION ===== */
+        .tips-section {
+            padding: 60px 0;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .tips-content {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tips-title {
+            color: white;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        .tips-list {
+            list-style: none;
+            color: white;
+        }
+
+        .tips-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .tips-list li i {
+            color: #48bb78;
+            font-size: 1.2rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: rgba(45, 55, 72, 0.95);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo i {
+            margin-left: 0.5rem;
+            color: #667eea;
+            font-size: 1.8rem;
+        }
+
+        .footer-description {
+            color: #a0aec0;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4a5568;
+            padding-top: 2rem;
+            text-align: center;
+            color: #a0aec0;
+        }
+
+        .footer h4 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+
+        .footer li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer a {
+            color: #a0aec0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: #667eea;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 15px;
+            }
+        }
+
+        /* Mobile Navigation Styles */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex !important;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background-color: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(15px);
+                width: 100%;
+                text-align: center;
+                transition: left 0.3s ease;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+                z-index: 999;
+                padding: 2rem 0;
+                height: calc(100vh - 80px);
+                overflow-y: auto;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 1.5rem 0;
+                transform: translateY(20px);
+                opacity: 0;
+                transition: all 0.3s ease;
+            }
+
+            .nav-menu.active li {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .nav-menu.active li:nth-child(1) { transition-delay: 0.1s; }
+            .nav-menu.active li:nth-child(2) { transition-delay: 0.2s; }
+            .nav-menu.active li:nth-child(3) { transition-delay: 0.3s; }
+            .nav-menu.active li:nth-child(4) { transition-delay: 0.4s; }
+            .nav-menu.active li:nth-child(5) { transition-delay: 0.5s; }
+            .nav-menu.active li:nth-child(6) { transition-delay: 0.6s; }
+
+            .nav-link {
+                display: block;
+                padding: 1rem 2rem;
+                font-size: 1.1rem;
+                border-radius: 10px;
+                margin: 0 1rem;
+                transition: all 0.3s ease;
+            }
+
+            .nav-link:hover {
+                background: rgba(102, 126, 234, 0.1);
+                transform: translateX(-5px);
+            }
+            
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(-45deg) translate(-8px, 6px);
+                background: #667eea;
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(45deg) translate(-8px, -6px);
+                background: #667eea;
+            }
+
+            .page-header {
+                padding: 100px 0 40px;
+                margin-top: 60px;
+            }
+            
+            .page-header-content h1 {
+                font-size: 2rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .page-header-content p {
+                font-size: 1rem;
+                padding: 0 1rem;
+            }
+
+            .drug-search {
+                padding: 40px 0;
+            }
+            
+            .search-container {
+                padding: 2rem 1.5rem;
+                margin: 0 1rem;
+            }
+            
+            .search-container h1 {
+                font-size: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .search-input-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .search-input-container input[type="search"] {
+                padding: 12px 15px;
+                font-size: 15px;
+            }
+            
+            .search-input-container button {
+                padding: 12px 25px;
+                font-size: 15px;
+                justify-content: center;
+            }
+            
+            .pill-buttons {
+                gap: 8px;
+                margin-bottom: 1.5rem;
+            }
+            
+            .pill-button {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+
+            .popular-drugs {
+                padding: 40px 0;
+            }
+            
+            .drugs-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .drug-card {
+                padding: 1.5rem;
+            }
+
+            .tips-section {
+                padding: 40px 0;
+            }
+            
+            .tips-content {
+                padding: 1.5rem;
+            }
+            
+            .tips-list li {
+                margin-bottom: 1rem;
+                font-size: 1rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .page-header-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .search-container {
+                padding: 1.5rem 1rem;
+            }
+            
+            .search-container h1 {
+                font-size: 1.3rem;
+            }
+            
+            .pill-buttons {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .tips-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* منع التمرير الأفقي */
+        body {
+            overflow-x: hidden;
+        }
+
+        /* إصلاحات إضافية للنصوص */
+        .tips-list {
+            text-align: right;
+        }
+        
+        .tips-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">
+                <i class="fas fa-pills"></i>
+                <span>RX Advisor</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                <li><a href="drug-checker.html" class="nav-link active">فحص الأدوية</a></li>
+                <li><a href="interaction-checker.html" class="nav-link">فحص التداخلات</a></li>
+                <li><a href="pill-identifier.html" class="nav-link">تحديد الدواء</a></li>
+                <li><a href="drug-database.html" class="nav-link">قاعدة البيانات</a></li>
+                <li><a href="medical-tips.html" class="nav-link">نصائح طبية</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1>
+                    <i class="fas fa-search-plus"></i>
+                    فحص الأدوية
+                </h1>
+                <p>
+                    ابحث عن أي دواء واحصل على معلومات شاملة ودقيقة عن الاستخدام والجرعة والآثار الجانبية
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Drug Search Section -->
+    <section class="drug-search">
+        <div class="container">
+            <div class="search-container">
+                <h1>ابحث عن أي دواء واحصل على معلومات شاملة ودقيقة</h1>
+                
+                <div class="search-input-container">
+                    <input type="search" id="drugSearch" placeholder="أدخل اسم الدواء (مثال: بنادول، أسبرين...)" />
+                    <button type="button" onclick="performQuickSearch()">
+                        <i class="fas fa-search"></i> البحث السريع
+                    </button>
+                </div>
+                
+                <div class="pill-buttons">
+                    <button class="pill-button" onclick="quickSearchDrug('بانادول')">بانادول</button>
+                    <button class="pill-button" onclick="quickSearchDrug('كونجستال')">كونجستال</button>
+                    <button class="pill-button" onclick="quickSearchDrug('أموكسيسيلين')">أموكسيسيلين</button>
+                    <button class="pill-button" onclick="quickSearchDrug('انتينال')">انتينال</button>
+                    <button class="pill-button" onclick="quickSearchDrug('فولتارين')">فولتارين</button>
+                    <button class="pill-button" onclick="quickSearchDrug('أومفيل')">أومفيل</button>
+                </div>
+                
+                <div id="searchResults" class="results"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Drugs Section -->
+    <section class="popular-drugs">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">الأدوية الأكثر بحثاً</h2>
+                <p class="section-subtitle">استكشف الأدوية التي يبحث عنها المستخدمون كثيراً</p>
+            </div>
+            
+            <div class="drugs-grid">
+                <div class="drug-card" onclick="quickSearchDrug('بانادول')">
+                    <div class="drug-image">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h3 class="drug-name">كونجستال</h3>
+                    <p class="drug-generic">باراسيتامول + فينيل إفرين + كلورفينرامين</p>
+                    <div class="drug-category">أدوية البرد</div>
+                    <p class="drug-manufacturer">إيفا فارما</p>
+                    <div class="drug-meta">
+                        <span class="drug-price">22 جنيه</span>
+                        <span class="drug-rating">
+                            <i class="fas fa-star"></i>
+                            4.3
+                        </span>
+                    </div>
+                    <div class="drug-actions">
+                        <button class="view-details-btn">
+                            <i class="fas fa-info-circle"></i>
+                            عرض التفاصيل
+                        </button>
+                    </div>
+                </div>
+
+                <div class="drug-card" onclick="quickSearchDrug('انتينال')">
+                    <div class="drug-image">
+                        <i class="fas fa-capsules"></i>
+                    </div>
+                    <h3 class="drug-name">انتينال</h3>
+                    <p class="drug-generic">نيفوروكسازايد 200 مجم</p>
+                    <div class="drug-category">مضاد إسهال</div>
+                    <p class="drug-manufacturer">سانوفي</p>
+                    <div class="drug-meta">
+                        <span class="drug-price">32 جنيه</span>
+                        <span class="drug-rating">
+                            <i class="fas fa-star"></i>
+                            4.6
+                        </span>
+                    </div>
+                    <div class="drug-actions">
+                        <button class="view-details-btn">
+                            <i class="fas fa-info-circle"></i>
+                            عرض التفاصيل
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="tips-section">
+        <div class="container">
+            <div class="tips-content">
+                <h2 class="tips-title">نصائح للبحث الفعال</h2>
+                <ul class="tips-list">
+                    <li><i class="fas fa-check"></i> استخدم الاسم العلمي أو التجاري للدواء</li>
+                    <li><i class="fas fa-check"></i> تأكد من كتابة الاسم بشكل صحيح</li>
+                    <li><i class="fas fa-check"></i> يمكنك البحث بجزء من اسم الدواء</li>
+                    <li><i class="fas fa-check"></i> ابحث بالاسم الإنجليزي أو العربي</li>
+                    <li><i class="fas fa-check"></i> استشر الصيدلي دائماً قبل تناول أي دواء</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <i class="fas fa-pills"></i>
+                        <span>RX Advisor</span>
+                    </div>
+                    <p class="footer-description">
+                        دليلك الموثوق للأدوية والمعلومات الطبية. نهدف إلى تقديم معلومات دقيقة ومفيدة لمساعدتك في اتخاذ قرارات صحية مدروسة.
+                    </p>
+                </div>
+                <div>
+                    <h4>روابط مهمة</h4>
+                    <ul>
+                        <li><a href="#">عن الموقع</a></li>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>خدماتنا</h4>
+                    <ul>
+                        <li><a href="#">فحص الأدوية</a></li>
+                        <li><a href="#">فحص التداخلات</a></li>
+                        <li><a href="#">تحديد الدواء</a></li>
+                        <li><a href="#">نصائح طبية</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 RX Advisor. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // قاعدة بيانات الأدوية الكاملة
+        const drugDatabase = {
+            'بانادول': {
+                name: 'بانادول',
+                genericName: 'باراسيتامول 500 مجم',
+                category: 'مسكن',
+                manufacturer: 'GSK',
+                price: 15,
+                rating: 4.5,
+                usage: 'مسكن للآلام وخافض للحرارة',
+                dosage: '500-1000 مجم كل 4-6 ساعات، بحد أقصى 4 جرام يومياً',
+                sideEffects: 'نادراً: طفح جلدي، غثيان خفيف، تلف الكبد عند الجرعات العالية',
+                warnings: 'لا تتجاوز الجرعة المحددة، استشر الطبيب في حالة الحمل',
+                alternatives: ['أدول', 'سيتال', 'بيرال', 'تمبرا', 'فيفادول'],
+                storage: 'يحفظ في درجة حرارة الغرفة، بعيداً عن الرطوبة'
+            },
+            'أموكسيسيلين': {
+                name: 'أموكسيسيلين',
+                genericName: 'أموكسيسيلين 500 مجم',
+                category: 'مضاد حيوي',
+                manufacturer: 'سبيماكو',
+                price: 35,
+                rating: 4.7,
+                usage: 'مضاد حيوي لعلاج الالتهابات البكتيرية',
+                dosage: '250-500 مجم كل 8 ساعات لمدة 7-10 أيام',
+                sideEffects: 'إسهال، غثيان، طفح جلدي، التهاب القولون المصاحب للمضادات الحيوية',
+                warnings: 'أكمل الكورس العلاجي كاملاً، لا تتوقف عند الشعور بالتحسن',
+                alternatives: ['أوجمنتين', 'كلافوكس', 'أمبيسيلين', 'إيموكس'],
+                storage: 'يحفظ في درجة حرارة الغرفة، الشراب يحفظ في الثلاجة'
+            },
+            'أومفيل': {
+                name: 'أومفيل',
+                genericName: 'أوميبرازول 20 مجم',
+                category: 'مضاد حموضة',
+                manufacturer: 'فاركو',
+                price: 45,
+                rating: 4.6,
+                usage: 'مثبط مضخة البروتون لعلاج حموضة المعدة وقرح الجهاز الهضمي',
+                dosage: '20-40 مجم مرة واحدة يومياً قبل الإفطار',
+                sideEffects: 'صداع، إسهال، آلام بطن، دوخة',
+                warnings: 'لا تتوقف فجأة، قلل الجرعة تدريجياً',
+                alternatives: ['كونترولوك', 'لوسيك', 'نكسيوم', 'لانزوبرازول'],
+                storage: 'يحفظ في درجة حرارة الغرفة، في مكان جاف'
+            },
+            'فولتارين': {
+                name: 'فولتارين',
+                genericName: 'ديكلوفيناك 50 مجم',
+                category: 'مضاد التهاب',
+                manufacturer: 'نوفارتيس',
+                price: 28,
+                rating: 4.4,
+                usage: 'مضاد التهاب لا ستيرويدي لعلاج الآلام والالتهابات',
+                dosage: '50 مجم 2-3 مرات يومياً مع الطعام',
+                sideEffects: 'آلام معدة، غثيان، دوخة، زيادة ضغط الدم',
+                warnings: 'استخدم أقل جرعة ممكنة لأقصر مدة',
+                alternatives: ['كاتافلام', 'ديكلوجين', 'فلدين', 'بروفين'],
+                storage: 'يحفظ في درجة حرارة الغرفة، بعيداً عن الرطوبة'
+            },
+            'كونجستال': {
+                name: 'كونجستال',
+                genericName: 'باراسيتامول + فينيل إفرين + كلورفينرامين',
+                category: 'أدوية البرد',
+                manufacturer: 'إيفا فارما',
+                price: 22,
+                rating: 4.3,
+                usage: 'لعلاج أعراض البرد والإنفلونزا',
+                dosage: 'قرص واحد كل 6 ساعات، بحد أقصى 4 أقراص يومياً',
+                sideEffects: 'نعاس، جفاف الفم، دوخة، عسر هضم',
+                warnings: 'قد يسبب النعاس، تجنب قيادة السيارة',
+                alternatives: ['123', 'فلو تاب', 'كومتركس', 'نوفالجين'],
+                storage: 'يحفظ في درجة حرارة الغرفة، بعيداً عن الضوء'
+            },
+            'انتينال': {
+                name: 'انتينال',
+                genericName: 'نيفوروكسازايد 200 مجم',
+                category: 'مضاد إسهال',
+                manufacturer: 'سانوفي',
+                price: 32,
+                rating: 4.6,
+                usage: 'مضاد للإسهال والالتهابات المعوية',
+                dosage: 'كبسولة واحدة كل 6 ساعات لمدة 3-7 أيام',
+                sideEffects: 'نادراً: غثيان، قيء، حساسية جلدية',
+                warnings: 'تجنب الكحول نهائياً أثناء العلاج',
+                alternatives: ['ستربتوكين', 'كابكت', 'ديا - فورميل'],
+                storage: 'يحفظ في درجة حرارة الغرفة، في مكان جاف'
+            }
+        };
+
+        // تهيئة الصفحة عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+        });
+
+        // دالة تهيئة الصفحة
+        function initializePage() {
+            // Mobile menu toggle
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+
+            if (hamburger && navMenu) {
+                hamburger.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                    document.body.classList.toggle('menu-open');
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (navMenu.classList.contains('active') && 
+                        !navMenu.contains(e.target) && 
+                        !hamburger.contains(e.target)) {
+                        hamburger.classList.remove('active');
+                        navMenu.classList.remove('active');
+                        document.body.classList.remove('menu-open');
+                    }
+                });
+
+                // Close menu when clicking on nav links
+                const navLinks = document.querySelectorAll('.nav-link');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (hamburger.classList.contains('active')) {
+                            hamburger.classList.remove('active');
+                            navMenu.classList.remove('active');
+                            document.body.classList.remove('menu-open');
+                        }
+                    });
+                });
+            }
+
+            // Search input enter key
+            const searchInput = document.getElementById('drugSearch');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        performQuickSearch();
+                    }
+                });
+
+                // Clear results when input is cleared
+                searchInput.addEventListener('input', function(e) {
+                    if (!e.target.value.trim()) {
+                        hideResults();
+                    }
+                });
+            }
+
+            console.log('تم تحميل الصفحة بنجاح - البحث جاهز للعمل');
+        }
+
+        // البحث السريع من مربع النص
+        function performQuickSearch() {
+            const searchInput = document.getElementById('drugSearch');
+            const query = searchInput.value.trim();
+            
+            if (!query) {
+                showAlert('الرجاء إدخال اسم الدواء', 'warning');
+                return;
+            }
+            
+            console.log('البحث عن:', query);
+            quickSearchDrug(query);
+        }
+
+        // البحث عن دواء محدد
+        function quickSearchDrug(drugName) {
+            console.log('البحث السريع عن:', drugName);
+            
+            // البحث المباشر أولاً
+            let drug = drugDatabase[drugName];
+            
+            // البحث الجزئي إذا لم يوجد تطابق مباشر
+            if (!drug) {
+                const searchQuery = drugName.toLowerCase();
+                const foundDrug = Object.values(drugDatabase).find(d => 
+                    d.name.toLowerCase().includes(searchQuery) ||
+                    d.genericName.toLowerCase().includes(searchQuery) ||
+                    d.usage.toLowerCase().includes(searchQuery) ||
+                    d.alternatives.some(alt => alt.toLowerCase().includes(searchQuery))
+                );
+                
+                if (foundDrug) {
+                    drug = foundDrug;
+                }
+            }
+            
+            const resultsDiv = document.getElementById('searchResults');
+            
+            if (drug) {
+                console.log('تم العثور على الدواء:', drug.name);
+                displayDrugDetails(drug);
+            } else {
+                console.log('لم يتم العثور على الدواء:', drugName);
+                displayNoResults(drugName);
+            }
+            
+            showResults();
+        }
+
+        // عرض تفاصيل الدواء
+        function displayDrugDetails(drug) {
+            const resultsDiv = document.getElementById('searchResults');
+            
+            let alternativesHtml = '';
+            if (drug.alternatives && drug.alternatives.length > 0) {
+                alternativesHtml = `
+                    <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 15px; margin-top: 1.5rem;">
+                        <h3 style="color: #1976d2; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-exchange-alt"></i> البدائل المتاحة
+                        </h3>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            ${drug.alternatives.map(alt => `
+                                <span style="background: white; color: #1976d2; padding: 0.5rem 1rem; border-radius: 20px; border: 1px solid #1976d2; font-size: 0.9rem; cursor: pointer;" onclick="quickSearchDrug('${alt}')">
+                                    ${alt}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            resultsDiv.innerHTML = `
+                <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 2rem; border-radius: 15px; margin-bottom: 2rem; text-align: center; position: relative;">
+                    <button onclick="hideResults()" style="position: absolute; top: 1rem; left: 1rem; background: rgba(255,255,255,0.2); border: none; color: white; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; font-size: 1.2rem;">&times;</button>
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">💊</div>
+                    <h2 style="margin-bottom: 0.5rem; font-size: 2rem;">${drug.name}</h2>
+                    <p style="opacity: 0.9; font-size: 1.1rem;">${drug.genericName}</p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                    <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 15px; border: 1px solid #e9ecef;">
+                        <h3 style="color: #495057; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="color: #28a745; font-size: 1.5rem;">ℹ️</span> معلومات أساسية
+                        </h3>
+                        <p style="margin-bottom: 0.8rem;"><strong>الاستخدام:</strong> ${drug.usage}</p>
+                        <p style="margin-bottom: 0.8rem;"><strong>الشركة المصنعة:</strong> ${drug.manufacturer}</p>
+                        <p style="margin-bottom: 0.8rem;"><strong>التقييم:</strong> ⭐ ${drug.rating}/5</p>
+                        <p><strong>السعر:</strong> ${drug.price} جنيه</p>
+                    </div>
+                    
+                    <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 15px; border: 1px solid #e9ecef;">
+                        <h3 style="color: #495057; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="color: #17a2b8; font-size: 1.5rem;">⚕️</span> الجرعة والاستخدام
+                        </h3>
+                        <p>${drug.dosage}</p>
+                    </div>
+                </div>
+                
+                <div style="background: #fff3cd; padding: 1.5rem; border-radius: 15px; margin-bottom: 1.5rem; border: 1px solid #ffeaa7;">
+                    <h3 style="color: #856404; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="color: #ffc107; font-size: 1.5rem;">⚠️</span> الآثار الجانبية
+                    </h3>
+                    <p style="color: #856404;">${drug.sideEffects}</p>
+                </div>
+                
+                <div style="background: #f8d7da; padding: 1.5rem; border-radius: 15px; border: 1px solid #f5c6cb; margin-bottom: 1.5rem;">
+                    <h3 style="color: #721c24; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="color: #dc3545; font-size: 1.5rem;">🚨</span> تحذيرات مهمة
+                    </h3>
+                    <p style="color: #721c24; font-weight: 600;">${drug.warnings}</p>
+                </div>
+                
+                <div style="background: #e8f5e8; padding: 1.5rem; border-radius: 15px; border: 1px solid #c3e6c3; margin-bottom: 1.5rem;">
+                    <h3 style="color: #155724; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="color: #28a745; font-size: 1.5rem;">📦</span> التخزين والحفظ
+                    </h3>
+                    <p style="color: #155724;">${drug.storage}</p>
+                </div>
+                
+                ${alternativesHtml}
+                
+                <div style="background: #17a2b8; color: white; padding: 1.5rem; border-radius: 15px; margin-top: 2rem; text-align: center;">
+                    <p style="margin: 0; font-weight: bold; font-size: 1.1rem;">
+                        🏥 هذه المعلومات للإرشاد فقط. استشر الطبيب أو الصيدلي دائماً قبل تناول أي دواء.
+                    </p>
+                </div>
+            `;
+        }
+
+        // عرض عدم وجود نتائج
+        function displayNoResults(query) {
+            const resultsDiv = document.getElementById('searchResults');
+            resultsDiv.innerHTML = `
+                <div style="text-align: center; padding: 3rem; background: #f8f9fa; border-radius: 15px; border: 1px solid #e9ecef; position: relative;">
+                    <button onclick="hideResults()" style="position: absolute; top: 1rem; left: 1rem; background: #6c757d; border: none; color: white; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; font-size: 1.2rem;">&times;</button>
+                    <div style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.5;">🔍</div>
+                    <h3 style="color: #495057; margin-bottom: 1rem; font-size: 1.5rem;">لا توجد نتائج</h3>
+                    <p style="color: #6c757d; margin-bottom: 2rem; font-size: 1.1rem;">
+                        لم نجد معلومات عن الدواء "<strong>${query}</strong>" في قاعدة البيانات الخاصة بنا.
+                    </p>
+                    
+                    <div style="background: #e3f2fd; padding: 2rem; border-radius: 15px; border: 1px solid #bbdefb; margin-bottom: 2rem;">
+                        <h4 style="color: #1976d2; margin-bottom: 1.5rem; font-size: 1.2rem;">💡 نصائح للبحث:</h4>
+                        <ul style="color: #1976d2; text-align: right; margin: 0; padding-right: 2rem; line-height: 1.8;">
+                            <li style="margin-bottom: 0.8rem;">تأكد من كتابة الاسم بشكل صحيح</li>
+                            <li style="margin-bottom: 0.8rem;">جرب البحث بالاسم التجاري أو العلمي</li>
+                            <li style="margin-bottom: 0.8rem;">استخدم جزء من اسم الدواء</li>
+                            <li>استشر الصيدلي للحصول على المعلومات الصحيحة</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: #fff3cd; padding: 1.5rem; border-radius: 10px; border: 1px solid #ffeaa7;">
+                        <p style="color: #856404; margin: 0; font-weight: 600;">
+                            جرب البحث عن أحد الأدوية المتاحة: بانادول، أموكسيسيلين، فولتارين، كونجستال، انتينال، أومفيل
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // إظهار منطقة النتائج
+        function showResults() {
+            const resultsDiv = document.getElementById('searchResults');
+            resultsDiv.classList.add('show');
+            
+            // التمرير السلس للنتائج
+            setTimeout(() => {
+                resultsDiv.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'start' 
+                });
+            }, 100);
+        }
+
+        // إخفاء منطقة النتائج
+        function hideResults() {
+            const resultsDiv = document.getElementById('searchResults');
+            resultsDiv.classList.remove('show');
+            
+            // مسح محتوى البحث
+            const searchInput = document.getElementById('drugSearch');
+            if (searchInput) {
+                searchInput.value = '';
+                searchInput.focus();
+            }
+        }
+
+        // عرض تنبيهات
+        function showAlert(message, type = 'info') {
+            const alertDiv = document.createElement('div');
+            alertDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 2rem;
+                border-radius: 8px;
+                color: white;
+                font-weight: bold;
+                z-index: 10000;
+                transition: all 0.3s ease;
+                max-width: 300px;
+            `;
+            
+            const colors = {
+                success: '#28a745',
+                warning: '#ffc107',
+                error: '#dc3545',
+                info: '#17a2b8'
+            };
+            
+            alertDiv.style.backgroundColor = colors[type] || colors.info;
+            alertDiv.textContent = message;
+            
+            document.body.appendChild(alertDiv);
+            
+            // إزالة التنبيه بعد 3 ثوان
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 3000);
+        }
+
+        // اختبار وظائف البحث عند التحميل
+        window.addEventListener('load', function() {
+            console.log('=== اختبار البحث ===');
+            console.log('عدد الأدوية في قاعدة البيانات:', Object.keys(drugDatabase).length);
+            console.log('الأدوية المتاحة:', Object.keys(drugDatabase));
+            console.log('البحث جاهز للعمل!');
+        });
+    </script>
+</body>
+</html>
+                   
